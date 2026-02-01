@@ -1,0 +1,13 @@
+# Function Completion Test Fixture
+# Tests completion of function names after $
+
+## Input
+d1 $ sou|
+
+## Expected Completions
+- sound (Pattern String -> ControlPattern)
+- solo (Int -> IO ())
+
+## Notes
+- Cursor position marked with |
+- Should prioritize "sound" as exact prefix match

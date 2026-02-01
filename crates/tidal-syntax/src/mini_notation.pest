@@ -1,0 +1,76 @@
+// Mini-notation grammar for TidalCycles
+//
+// This grammar parses the mini-notation used in TidalCycles pattern strings.
+// Examples: "bd sd", "[bd sd] hh", "<bd sd>", "bd*2", "bd:2"
+
+// Root rule - a pattern is a sequence of elements
+pattern = { SOI ~ sequence ~ EOI }
+
+// A sequence is one or more elements separated by whitespace
+sequence = { element+ }
+
+// An element can be a group, alternation, polymetric, or an atom with modifiers
+element = { (group | alternation | polymetric | atom) ~ modifiers? }
+
+// Groups: [...]
+group = { "[" ~ sequence ~ "]" }
+
+// Alternation: <...> (cycles through options)
+alternation = { "<" ~ sequence ~ ">" }
+
+// Polymetric: {...} or {...}%n
+polymetric = { "{" ~ sequence ~ ("," ~ sequence)* ~ "}" ~ ("%" ~ number)? }
+
+// Atoms: the basic building blocks
+// Note: rest and elongate must come before sample_ref because "_" can start an identifier
+atom = { euclidean | rest | elongate | sample_ref | chord | number }
+
+// Euclidean rhythm: (pulses, steps) or (pulses, steps, rotation)
+euclidean = { "(" ~ number ~ "," ~ number ~ ("," ~ number)? ~ ")" }
+
+// Sample reference: name or name:variant
+sample_ref = { identifier ~ (":" ~ integer)? }
+
+// Chord: multiple notes in single quotes
+chord = { "'" ~ identifier ~ "'" ~ (":" ~ integer)? }
+
+// Rest: ~
+rest = { "~" }
+
+// Elongate/hold: _
+elongate = { "_" }
+
+// Modifiers that can be applied to elements
+modifiers = { modifier+ }
+
+modifier = { repeat | slow | replicate | weight | degrade }
+
+// Repeat: *n (play n times in the same space)
+repeat = { "*" ~ number }
+
+// Slow: /n (stretch over n cycles)
+slow = { "/" ~ number }
+
+// Replicate: !n (repeat n times taking n times the space)
+replicate = { "!" ~ integer }
+
+// Weight: @n (give n times the weight)
+weight = { "@" ~ number }
+
+// Degrade: ? or ?n (randomly drop with probability)
+degrade = { "?" ~ number? }
+
+// Basic tokens
+identifier = @{ (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_" | "-")* }
+
+// Numbers (including negative and decimal)
+number = @{ "-"? ~ ASCII_DIGIT+ ~ ("." ~ ASCII_DIGIT+)? }
+
+// Integers only
+integer = @{ "-"? ~ ASCII_DIGIT+ }
+
+// Whitespace handling (implicit - consumed between tokens)
+WHITESPACE = _{ " " | "\t" | "\n" | "\r" }
+
+// Comments (for future extension)
+COMMENT = _{ "--" ~ (!"\n" ~ ANY)* }

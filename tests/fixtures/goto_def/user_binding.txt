@@ -1,0 +1,13 @@
+# User Binding Go-to-Definition Test Fixture
+# Tests navigation to let/where bindings
+
+## Input
+let myPat = sound "bd sd"
+d1 $ myPat|
+
+## Expected Definition
+- Location: line 1, column 4 (the definition of myPat)
+
+## Notes
+- Cursor position marked with |
+- Should jump to the let binding definition

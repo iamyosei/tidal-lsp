@@ -1,0 +1,26 @@
+[package]
+name = "tidal-lsp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tidal-lsp"
+path = "src/main.rs"
+
+[dependencies]
+tidal-core = { workspace = true }
+tidal-syntax = { workspace = true }
+tidal-analysis = { workspace = true }
+tidal-ide = { workspace = true }
+tower-lsp = { workspace = true }
+lsp-types = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+expect-test = { workspace = true }

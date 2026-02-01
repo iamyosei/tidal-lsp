@@ -1,0 +1,12 @@
+# Bracket Mismatch Diagnostic Test Fixture
+# Tests detection of unclosed brackets in mini-notation
+
+## Input
+d1 $ sound "[bd sd"
+
+## Expected Diagnostics
+- Error at "[": Unclosed bracket '['
+
+## Notes
+- Should detect unclosed brackets
+- Should point to the opening bracket

@@ -1,0 +1,18 @@
+[package]
+name = "tidal-analysis"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tidal-core = { workspace = true }
+tidal-syntax = { workspace = true }
+dashmap = { workspace = true }
+ropey = { workspace = true }
+parking_lot = { workspace = true }
+tree-sitter = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+expect-test = { workspace = true }

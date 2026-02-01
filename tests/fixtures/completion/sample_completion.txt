@@ -1,0 +1,30 @@
+# Sample Completion Test Fixture
+# Tests completion of sample names inside mini-notation
+
+## Input
+d1 $ sound "b|"
+
+## Expected Completions
+- bd (24 variants)
+- bass (4 variants)
+- bass0 (3 variants)
+- bass1 (30 variants)
+- bass2 (5 variants)
+- bass3 (11 variants)
+- bassdm (24 variants)
+- bassfoo (3 variants)
+- bleep (13 variants)
+- blip (2 variants)
+- blue (2 variants)
+- bottle (13 variants)
+- breaks125 (2 variants)
+- breaks152 (1 variants)
+- breaks157 (1 variants)
+- breaks165 (1 variants)
+- breath (1 variants)
+- bubble (8 variants)
+
+## Notes
+- Cursor position marked with |
+- Should complete sample names inside string literals
+- Should show variant count in detail

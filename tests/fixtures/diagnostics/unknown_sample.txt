@@ -1,0 +1,13 @@
+# Unknown Sample Diagnostic Test Fixture
+# Tests detection of unknown sample names
+
+## Input
+d1 $ sound "bdd"
+
+## Expected Diagnostics
+- Warning at "bdd": Unknown sample 'bdd'
+  - Suggestion: Did you mean 'bd'?
+
+## Notes
+- Should detect typos in sample names
+- Should suggest similar sample names

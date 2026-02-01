@@ -1,0 +1,12 @@
+# Effect Completion Test Fixture
+# Tests completion of effect names after #
+
+## Input
+d1 $ sound "bd" # ga|
+
+## Expected Completions
+- gain (Pattern Double, range: 0-2, default: 1)
+
+## Notes
+- Cursor position marked with |
+- Should complete effect names after # operator
